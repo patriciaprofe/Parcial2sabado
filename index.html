@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+body { background:#ff9900; font-family:"Comic Sans MS",cursive; }
+
+header {
+  background: repeating-linear-gradient(0deg,#cc0000,#cc0000 10px,#ffffff 10px,#ffffff 20px,#000099 20px,#000099 30px);
+  padding:4px 10px;
+  border-bottom:6px dotted yellow;
+}
+nav { background:#660000; padding:4px 0; }
+nav a { color:#00ff00; font-size:9px; margin:0 8px; text-decoration:underline overline; font-weight:bold; text-transform:uppercase; letter-spacing:-1px; }
+nav a:hover { font-size:18px; color:yellow; }
+.header-titulo { color:#ffff00; font-size:10px; font-family:"Impact",sans-serif; text-shadow:2px 2px red; text-align:right; padding:2px 8px; }
+
+.hero { background:#ff6600; padding:10px 8px 8px 8px; border-bottom:8px ridge #00ff00; }
+.hero-img-float { float:left; width:210px; margin:0 12px 0 0; border:10px groove #ff00ff; }
+.hero-img-float svg { display:block; width:100%; }
+.hero-img-caption { background:#000080; color:lime; font-size:7px; padding:2px; text-align:center; font-style:italic; }
+
+.hero-titulo { color:#cc0000; font-size:36px; font-family:"Impact",sans-serif; text-shadow:3px 3px #0000ff; text-decoration:underline; letter-spacing:4px; margin-bottom:4px; }
+.hero-subtitulo { color:#000080; font-size:7px; background:yellow; display:inline-block; padding:1px 4px; margin-bottom:6px; }
+.hero-precio-viejo { color:#444; font-size:11px; text-decoration:line-through; display:block; }
+.hero-precio-nuevo { color:#ff0000; font-size:44px; font-family:"Impact",sans-serif; text-shadow:2px 2px lime; display:block; line-height:1; }
+.hero-desc { color:#4B0082; font-size:11px; line-height:1; max-width:340px; background:rgba(0,255,0,0.25); padding:3px; border-left:12px solid red; margin:6px 0; }
+
+.blink { animation:blink .35s step-start infinite; color:red; font-size:19px; background:yellow; display:inline-block; padding:1px 6px; font-family:"Impact",sans-serif; }
+@keyframes blink { 50%{opacity:0} }
+
+.badge { display:inline-block; font-size:8px; font-weight:bold; padding:2px 5px; margin:1px; border:2px solid black; }
+.hero-cta { display:inline-block; background:lime; color:red; font-family:"Impact",sans-serif; font-size:11px; border:5px outset yellow; padding:3px 8px; cursor:pointer; text-transform:uppercase; letter-spacing:3px; margin-top:8px; }
+.hero-cta:hover { background:red; color:lime; font-size:18px; }
+
+.marquee-wrap { background:#000080; overflow:hidden; white-space:nowrap; padding:3px 0; }
+.marquee-inner { display:inline-block; animation:scroll 12s linear infinite; color:lime; font-size:9px; font-family:"Courier New",monospace; }
+@keyframes scroll { 0%{transform:translateX(100vw)} 100%{transform:translateX(-100%)} }
+
+.form-section { background:#800080; padding:20px 8px 8px 50px; border-top:10px double lime; border-bottom:10px double lime; clear:both; }
+.form-titulo { color:#ffff00; font-size:9px; text-decoration:line-through; text-align:right; font-family:"Times New Roman",serif; text-transform:lowercase; margin-bottom:14px; }
+.form-grid { display:table; width:100%; }
+.form-fila { display:table-row; }
+.form-lbl { display:table-cell; color:#00ffff; font-size:7px; text-align:right; padding-right:16px; font-family:"Impact",sans-serif; vertical-align:bottom; width:200px; }
+.form-campo { display:table-cell; padding:4px 0; vertical-align:top; }
+.form-campo input, .form-campo select, .form-campo textarea { background:#ff6600; border:5px inset #00ff00; color:#0000ff; font-family:"Comic Sans MS",cursive; font-size:16px; padding:1px; width:62%; outline:3px solid red; }
+.form-campo textarea { height:38px; resize:horizontal; display:block; }
+.btn-form { background:lime; color:red; font-family:"Impact",sans-serif; font-size:9px; border:7px outset yellow; padding:2px 6px; cursor:pointer; margin-top:22px; margin-left:320px; text-transform:uppercase; letter-spacing:4px; display:block; }
+.btn-form:hover { background:red; color:lime; font-size:22px; }
+
+footer { background:repeating-linear-gradient(90deg,#ff0000 0 12%,#ff7700 12% 24%,#ffff00 24% 36%,#00cc00 36% 48%,#0000ff 48% 60%,#8b00ff 60% 72%,#ff00ff 72% 84%,#00ffff 84% 100%); padding:4px 6px; border-top:8px groove cyan; }
+.footer-inner { display:table; width:100%; }
+.footer-col { display:table-cell; vertical-align:top; padding:4px; }
+.footer-col:nth-child(1) { width:40%; text-align:right; }
+.footer-col:nth-child(2) { width:35%; text-align:left; }
+.footer-col:nth-child(3) { width:25%; text-align:left; }
+.footer-h { color:black; font-size:6px; font-family:"Impact",sans-serif; letter-spacing:8px; text-transform:uppercase; text-shadow:1px 1px white; }
+.footer-nombre { color:white; font-size:18px; font-family:"Times New Roman",serif; text-shadow:2px 2px black; }
+.footer-txt { color:black; font-size:7px; font-family:serif; }
+.footer-link { color:white; font-size:9px; font-family:monospace; text-decoration:underline; display:block; }
+.footer-copy { color:#ff00ff; font-size:7px; font-family:"Courier New",monospace; text-align:center; background:black; padding:2px; font-style:italic; }
+</style>
+
+</head>
+<body>
+
+
+<header>
+  <nav>
+    <a href="#">INICIO</a>
+    <a href="#">EL TREN</a>
+    <a href="#">HORARIOS (desactualizados)</a>
+    <a href="#">PRECIOS</a>
+    <a href="#">ESTACIONES</a>
+    <a href="#">HISTORIA DEL TREN MUY LARGA</a>
+    <a href="#">FOTOS</a>
+    <a href="#">CONTACTO</a>
+  </nav>
+  <div class="header-titulo">★ BIENVENIDO AL SITIO OFICIAL DEL TREN DE LA ALEGRÍA ★ EL TREN MAS ALEGRE DE TODA LA REGION ★</div>
+</header>
+
+<section class="hero">
+  <div class="hero-img-float">
+   <img src="logo.png" alt="">
+  </div>
+  </div>
+
+  <div class="hero-titulo">EL TREN DE LA ALEGRÍA</div>
+  <div class="hero-subtitulo">el viaje más alegre que vas a hacer en tu vida (o no)</div>
+  <p class="hero-desc">
+   ¡Subite al Tren de la Alegría y descubrí los rincones más lindos de Buenos Aires!
+Recorré Palermo, La Boca y Puerto Madero en un paseo lleno de diversión para toda la familia.
+Música, animación infantil y muchas sorpresas te acompañarán durante todo el recorrido.
+  <img src="tren.png" alt="">
+  <button class="hero-cta" onclick="alert('¡Gracias por su interés! Nos comunicaremos a la brevedad (hasta 20 días hábiles). Recuerde que el ticket NO es reembolsable.')">¡¡QUIERO VIAJAR YA!!</button>
+</section>
+
+<div class="marquee-wrap">
+  <span class="marquee-inner">🚂 PRÓXIMAS SALIDAS: SÁBADOS Y DOMINGOS (algunos) ★ ESTACIÓN CENTRAL — ESTACIÓN DEL LAGO — ESTACIÓN DEL BOSQUE (temporalmente cerrada) — ESTACIÓN FINAL ★ *paisajes sujetos a condiciones climáticas **bufet solo con productos disponibles ***ver condiciones en boletería 🚂</span>
+</div>
+<section>
+  <h2>Nuestros Recorridos</h2>
+  <h3>Palermo</h3>
+  <img src="Palermo.png" width="300px" height=300px alt="">
+   <h3>Puerto Madero</h3>
+  <img src="PuertoMadero.png" width="300px" height=300px alt="">
+     <h3>La Boca</h3>
+  <img src="Caminito.png" width="300px" height=300px alt="">
+</section>
+<section class="form-section">
+  <p class="form-titulo">formulario de reserva del tren (sin excepción completar todo o no se acepta)</p>
+  <div class="form-grid">
+    <div class="form-fila">
+      <div class="form-lbl">SU NOMBRE Y APELLIDO:</div>
+      <div class="form-campo"><input type="text" placeholder="nombre y apellido"/></div>
+    </div>
+    <div class="form-fila">
+      <div class="form-lbl">CORREO ELECTRONICO:</div>
+      <div class="form-campo"><input type="text" placeholder="mail@mail.com"/></div>
+    </div>
+  
+    <div class="form-fila">
+      <div class="form-lbl">FECHA DE VIAJE DESEADA:</div>
+  
+    </div>
+    <div class="form-fila">
+      <div class="form-lbl">CLASE DE ASIENTO:</div>
+
+    </div>
+
+    <div class="form-fila">
+      <div class="form-lbl">COMENTARIOS O CONSULTAS:</div>
+      <div class="form-campo"><textarea placeholder="escriba aquí (no nos responsabilizamos por demoras en responder)"></textarea></div>
+    </div>
+    <div class="form-fila">
+      <div class="form-lbl">CAPTCHA: ¿CÓMO SE LLAMA ESTE TREN?:</div>
+      <div class="form-campo"><input type="text" placeholder="pista: está en el título"/></div>
+    </div>
+  </div>
+  <button class="btn-form" onclick="alert('Reserva recibida! Recibirá confirmación en 20 días hábiles. El pago debe realizarse en efectivo en boletería 48hs antes del viaje.')">RESERVAR MI ASIENTO</button>
+</section>
+
+<footer>
+  <div class="footer-inner">
+   
+    
+    
+  </div>
+ 
+
+</body>
+</html>
